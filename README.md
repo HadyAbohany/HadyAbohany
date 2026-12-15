@@ -1,137 +1,72 @@
-<picture>
-  <source media="(max-width: 600px)" srcset="./assets/neural-hero-mobile.svg" />
-  <img src="./assets/neural-hero.svg" alt="Hady Abohany — AI Engineer. LLMs, retrieval and AI backends." width="100%" />
-</picture>
+<p><picture>
+  <source media="(max-width: 720px)" srcset="./assets/portfolio/hady-abohany-mobile.jpg">
+  <img src="./assets/portfolio/hady-abohany.jpg" width="100%" alt="Hady Abohany, AI Engineer. An illustrated workstation overlooking Mars.">
+</picture></p>
 
-# Hady Abohany · AI Engineer
+**I build AI assistants and the Python APIs behind them.** I focus on how models find reliable sources, choose tools and respond when they lack evidence.
 
-**I build AI assistants that connect language models to documents, databases and application state.**
+## Selected projects
 
-[Projects](#featured-projects) · [Expertise](#ai-expertise) · [Background](#experience-and-education) · [Contact](#contact)
+<h3><a href="https://github.com/HadyAbohany/End-to-End-Business-Analytics-Decision-Platform"><picture>
+  <source media="(max-width: 920px)" srcset="./assets/portfolio/olist-wide.png">
+  <img align="left" src="./assets/portfolio/olist.png" alt="An illustrated demand forecast beside shipping parcels and a delivery truck">
+</picture></a>Olist decision platform</h3>
 
-## About me
+<p>I built shipping and planning dashboards for our DEPI team. In a 12-week test with 43 sellers, our model’s mean absolute error was <strong>1.80 orders per seller per week</strong>. Using the previous week’s count gave 2.03.</p>
+<p><code>Time&nbsp;series</code> <code>Ridge&nbsp;regression</code> <code>SQL</code><br>
+<a href="https://github.com/HadyAbohany/End-to-End-Business-Analytics-Decision-Platform">Platform</a> &nbsp;·&nbsp; <a href="https://github.com/HadyAbohany/End-to-End-Business-Analytics-Decision-Platform/blob/main/app/inference/planning.py">Planning API</a> &nbsp;·&nbsp; <a href="https://github.com/HadyAbohany/End-to-End-Business-Analytics-Decision-Platform/blob/main/notebooks/weekly_order_planning.ipynb">Notebook</a><br clear="both"></p>
 
-My work focuses on large language models, retrieval-augmented generation and tool-using agents: from a bilingual science companion to an e-commerce assistant that queries products and creates orders. I build the Python APIs, retrieval pipelines and interfaces that connect these systems, with attention to evidence, explicit contracts and fallback behavior.
+<h3><a href="https://github.com/HadyAbohany/SURVORA"><picture>
+  <source media="(max-width: 920px)" srcset="./assets/portfolio/nova-wide.png">
+  <img align="left" src="./assets/portfolio/nova.png" alt="A rover near a Mars research station">
+</picture></a>NOVA for SURVORA</h3>
 
-## Featured projects
+<p>I built a bilingual assistant for a Mars simulation. It combines the player’s mission data with NASA references to explain events such as a drop in solar power during a dust storm.</p>
+<p><code>FastAPI</code> <code>Gemini</code> <code>Pydantic</code> <code>Integration&nbsp;testing</code><br>
+<a href="https://github.com/HadyAbohany/SURVORA/tree/main/backend">Backend</a> &nbsp;·&nbsp; <a href="https://github.com/HadyAbohany/SURVORA/blob/main/docs/LIVE_VERIFICATION.md">44 tests passed</a> &nbsp;·&nbsp; <a href="https://github.com/HadyAbohany/SURVORA/tree/main/backend/unity">Unity bridge</a><br clear="both"></p>
 
-<table width="100%"><tr><td>
-<h3>01 · NOVA / SURVORA</h3>
-<p><strong>A bilingual AI companion for a Mars learning experience.</strong></p>
-<p><strong>Problem:</strong> Players need science explanations and mission help that reflect the game state.</p>
-<p><strong>Solution:</strong> A FastAPI companion combines a read-only game snapshot with curated NASA and CSA references. BM25 retrieval, optional semantic search and Gemini dialogue sit alongside deterministic event responses.</p>
-<p><strong>My contribution:</strong> Organized the NOVA backend, knowledge corpus, API integration documentation and sample Unity bridge in the SURVORA monorepo.</p>
-<p><code>Python</code> <code>FastAPI</code> <code>Pydantic</code> <code>Gemini</code> <code>BM25</code></p>
-<p><a href="https://github.com/HadyAbohany/SURVORA"><strong>Explore repository →</strong></a> · <a href="https://github.com/hadyahmedabdelhady/NOVA-Backend">Standalone backend</a></p>
-</td></tr></table>
+<h3><a href="https://github.com/HadyAbohany/DynamicRAG"><picture>
+  <source media="(max-width: 920px)" srcset="./assets/portfolio/dynamic-rag-wide.png">
+  <img align="left" src="./assets/portfolio/dynamic-rag.png" alt="A magnifying glass highlights a passage in an open book">
+</picture></a>Dynamic RAG</h3>
 
-<details>
-<summary>Engineering details · state, retrieval and response checks</summary>
+<p>Users can upload a guideline PDF, ask a question and get a page citation. I combined keyword and vector search, then reranked the matches to find the passage supporting each answer.</p>
+<p><code>BM25</code> <code>ChromaDB</code> <code>Reranking</code> <code>Streamlit</code><br>
+<a href="https://github.com/HadyAbohany/DynamicRAG">Repository</a> &nbsp;·&nbsp; <a href="https://github.com/HadyAbohany/DynamicRAG/blob/main/src/ingestion.py">PDF ingestion</a> &nbsp;·&nbsp; <a href="https://github.com/HadyAbohany/DynamicRAG/blob/main/src/retrieval.py">Retrieval</a><br clear="both"></p>
 
-The [response assembler](https://github.com/HadyAbohany/SURVORA/blob/main/backend/app/assistant.py) checks returned reference IDs and suggested actions against the supplied evidence and allowlist. The [retriever](https://github.com/HadyAbohany/SURVORA/blob/main/backend/app/retrieval.py) supports optional ChromaDB and multilingual embeddings. [Integration tests](https://github.com/HadyAbohany/SURVORA/blob/main/backend/tests/test_integration.py) cover contracts, fallback paths and event behavior.
+<h3><a href="https://github.com/HadyAbohany/Ecommerce-AI-Agent"><picture>
+  <source media="(max-width: 920px)" srcset="./assets/portfolio/ecommerce-wide.png">
+  <img align="left" src="./assets/portfolio/ecommerce.png" alt="A small robot preparing an order">
+</picture></a>E-commerce AI agent</h3>
 
-**Scope:** Companion backend and sample bridge; the complete Unity game is not included in this repository.
+<p>I connected a shopping assistant to store policies and inventory. It looks up return rules in documents and calls database tools to check stock, place orders and update quantities.</p>
+<p><code>Function&nbsp;calling</code> <code>PostgreSQL</code> <code>SQLAlchemy</code><br>
+<a href="https://github.com/HadyAbohany/Ecommerce-AI-Agent">Repository</a> &nbsp;·&nbsp; <a href="https://github.com/HadyAbohany/Ecommerce-AI-Agent/blob/main/app/agent/core.py">Tool selection</a> &nbsp;·&nbsp; <a href="https://github.com/HadyAbohany/Ecommerce-AI-Agent/blob/main/app/db/queries.py">Order logic</a><br clear="both"></p>
 
+## More projects
+
+### [ClinicalAI](https://github.com/HadyAbohany/Diabetic-Foot-RAG)
+
+I wrote a [10-question evaluation](https://github.com/HadyAbohany/Diabetic-Foot-RAG/blob/main/generation_eval_results.txt) for a clinical guideline search prototype. It checks whether the assistant cites the right pages and declines questions outside the source material.
+
+`Python` `LLM evaluation` `Citation checks`
+
+### [SkyControl](https://github.com/HadyAbohany/SkyControl)
+
+I modeled flights, runways and emergency priorities in Java. A live radar lets users switch between automatic scheduling and manual control. [Watch the 45-second demo](https://github.com/HadyAbohany/SkyControl/blob/main/docs/SkyControl-demo.mp4).
+
+`Java` `JavaFX` `Object-oriented design`
+
+<details><summary><strong>Engineering decisions and tests</strong></summary>
+
+- **Forecasting.** I compared weekly demand estimates with a baseline that repeats the previous week’s order count. The [planning notebook](https://github.com/HadyAbohany/End-to-End-Business-Analytics-Decision-Platform/blob/main/notebooks/weekly_order_planning.ipynb) keeps the test weeks after the training period.
+- **Game state.** NOVA checks [proposed actions and source IDs](https://github.com/HadyAbohany/SURVORA/blob/main/backend/app/assistant.py) against the current mission. [Integration tests](https://github.com/HadyAbohany/SURVORA/blob/main/backend/tests/test_integration.py) cover fallback responses when Gemini is unavailable.
+- **Document search.** I built a [separate index for each uploaded PDF](https://github.com/HadyAbohany/DynamicRAG/blob/main/src/ingestion.py). A cross-encoder reranks the combined keyword and semantic matches.
+- **Order handling.** The [order function](https://github.com/HadyAbohany/Ecommerce-AI-Agent/blob/main/app/db/queries.py) checks stock before it records a purchase and decrements inventory in one transaction.
+- **Evaluation.** The [ClinicalAI test script](https://github.com/HadyAbohany/Diabetic-Foot-RAG/blob/main/src/generation_eval.py) scores citations and refusals. Answer correctness still requires a separate review.
+- **Simulation.** A separate [scheduling policy](https://github.com/HadyAbohany/SkyControl/blob/main/src/main/java/skycontrol/simulation/FuelAwarePolicy.java) lets me [test runway decisions](https://github.com/HadyAbohany/SkyControl/blob/main/src/test/java/skycontrol/SimulationTest.java) independently of the radar interface.
 </details>
 
-<table width="100%"><tr><td>
-<h3>02 · E-commerce AI Agent</h3>
-<p><strong>From store questions to database-backed actions.</strong></p>
-<p><strong>Problem:</strong> Customer support needs both policy knowledge and current product, stock and order data.</p>
-<p><strong>Solution:</strong> A Gemini function-calling loop selects PostgreSQL tools or policy retrieval through one chat API. Policy search combines BM25, semantic retrieval and cross-encoder reranking; order creation writes to the database and updates stock.</p>
-<p><strong>My contribution:</strong> Developed the agent project and browser clients, connecting database tools, bilingual policy retrieval and session-based conversations.</p>
-<p><code>Python</code> <code>FastAPI</code> <code>PostgreSQL</code> <code>SQLAlchemy</code> <code>ChromaDB</code></p>
-<p><a href="https://github.com/HadyAbohany/Ecommerce-AI-Agent"><strong>Explore repository →</strong></a></p>
-</td></tr></table>
+## Get in touch
 
-<details>
-<summary>Engineering details · tool dispatch and policy retrieval</summary>
-
-Inspect the [bounded tool loop](https://github.com/HadyAbohany/Ecommerce-AI-Agent/blob/main/app/agent/core.py), [database operations](https://github.com/HadyAbohany/Ecommerce-AI-Agent/blob/main/app/db/queries.py) and [hybrid policy retriever](https://github.com/HadyAbohany/Ecommerce-AI-Agent/blob/main/app/rag/retriever.py).
-
-**Scope:** Portfolio prototype with in-memory conversation history. Browser channel demos are included; live WhatsApp and Telegram integrations are future extensions.
-
-</details>
-
-<table width="100%"><tr><td>
-<h3>03 · ClinicalAI</h3>
-<p><strong>Traceable retrieval over NICE clinical guidelines.</strong></p>
-<p><strong>Problem:</strong> Long guideline documents make relevant recommendations difficult to locate and inspect.</p>
-<p><strong>Solution:</strong> A guideline-retrieval prototype combines semantic search, BM25, rank fusion and reranking, then passes retrieved evidence to Gemini. A Streamlit interface exposes answers and supporting document context.</p>
-<p><strong>My contribution:</strong> Added evaluation work, Streamlit screens and document support, then refined the consultation, knowledge-base and system-status interfaces.</p>
-<p><code>Python</code> <code>FastAPI</code> <code>Streamlit</code> <code>ChromaDB</code> <code>Sentence Transformers</code></p>
-<p><a href="https://github.com/HadyAbohany/Diabetic-Foot-RAG"><strong>Explore repository →</strong></a></p>
-</td></tr></table>
-
-<details>
-<summary>Engineering details · evidence and evaluation</summary>
-
-The [generation pipeline](https://github.com/HadyAbohany/Diabetic-Foot-RAG/blob/main/src/generation.py) includes query rewriting and refusal paths. [Retrieval evaluation](https://github.com/HadyAbohany/Diabetic-Foot-RAG/blob/main/src/evaluate.py) and [generation evaluation](https://github.com/HadyAbohany/Diabetic-Foot-RAG/blob/main/src/generation_eval.py) inspect ranking, cited pages and abstention behavior.
-
-**Scope:** An engineering prototype for guideline exploration, not clinically validated decision software.
-
-</details>
-
-<table width="100%"><tr><td>
-<h3>04 · Dynamic RAG</h3>
-<p><strong>Turn an uploaded guideline into a searchable knowledge base.</strong></p>
-<p><strong>Problem:</strong> A fixed guideline collection cannot answer questions about a newly supplied document.</p>
-<p><strong>Solution:</strong> PDF upload creates a document-specific ChromaDB collection and BM25 index. Weighted reciprocal rank fusion and cross-encoder reranking select context for answers with document, section and page metadata.</p>
-<p><strong>My contribution:</strong> Published the document-upload evolution of the clinical RAG workflow, with FastAPI upload/query endpoints and a dedicated Streamlit interface.</p>
-<p><code>Python</code> <code>PyMuPDF</code> <code>ChromaDB</code> <code>FastAPI</code> <code>Streamlit</code></p>
-<p><a href="https://github.com/HadyAbohany/DynamicRAG"><strong>Explore repository →</strong></a></p>
-</td></tr></table>
-
-<details>
-<summary>Engineering details · document ingestion and ranking</summary>
-
-See the [upload and query API](https://github.com/HadyAbohany/DynamicRAG/blob/main/api/main.py), [PDF ingestion](https://github.com/HadyAbohany/DynamicRAG/blob/main/src/ingestion.py) and [ranking pipeline](https://github.com/HadyAbohany/DynamicRAG/blob/main/src/retrieval.py).
-
-**Scope:** The parser is optimized for numbered guideline recommendations such as `1.x.x`. Session metadata is held in memory. This project extends the clinical RAG work above.
-
-</details>
-
-## AI expertise
-
-- **LLMs and AI agents:** Gemini integration, function calling, tool dispatch, structured responses and conversation state.
-- **RAG and retrieval:** PDF ingestion, document chunking, BM25, dense retrieval, rank fusion, cross-encoder reranking and evidence metadata.
-- **Machine learning:** Applying pretrained embedding and ranking models; comparing retrieval strategies and inspecting evaluation results.
-- **Backend and deployment:** FastAPI contracts, Pydantic validation, PostgreSQL, SQLAlchemy, Docker Compose and backend integration tests.
-
-## Tech stack
-
-<p>
-  <img src="./assets/icons/python.svg" alt="Python" width="42" height="42" />
-  <img src="./assets/icons/fastapi.svg" alt="FastAPI" width="42" height="42" />
-  <img src="./assets/icons/postgresql.svg" alt="PostgreSQL" width="42" height="42" />
-  <img src="./assets/icons/docker.svg" alt="Docker" width="42" height="42" />
-</p>
-
-**AI and retrieval** · Gemini · Sentence Transformers · ChromaDB · BM25
-
-**Backend and data** · Python · FastAPI · Pydantic · PostgreSQL · SQLAlchemy
-
-**Interfaces and tooling** · Streamlit · JavaScript · Docker Compose · Git
-
-<details>
-<summary>Additional familiarity</summary>
-
-LangChain — retained from my previous profile. The featured implementations primarily use direct model SDKs and custom retrieval pipelines.
-
-</details>
-
-## Experience and education
-
-- **AI engineering project work:** Retrieval systems, agent tools and backend integration across the projects above.
-- **DEPI graduation-project planning:** Contributed to the [Olist business analytics project](https://github.com/HadyAbohany/End-to-End-Business-Analytics-Decision-Platform). Its Phase 1–3 plan lists me as team leader, with proposed FastAPI and frontend responsibilities; the public repository currently contains planning documentation.
-- **Education:** Systems & Computers Engineering.
-
-## GitHub activity
-
-Explore my [public repositories](https://github.com/HadyAbohany?tab=repositories) and [contribution activity](https://github.com/HadyAbohany). Each featured repository includes its commit history and implementation details.
-
-## Contact
-
-For AI engineering opportunities and project collaboration:
-
-**[hadyabohany@gmail.com](mailto:hadyabohany@gmail.com)** · **[GitHub · HadyAbohany](https://github.com/HadyAbohany)**
+My background is in Systems & Computers Engineering. For AI engineering roles or project collaborations, email me at **[hadyabohany@gmail.com](mailto:hadyabohany@gmail.com)**.
